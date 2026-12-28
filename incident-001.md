@@ -1,7 +1,7 @@
+# Incident 001: nginx failed to restart
 
-
-Problem	What happened to Nginx?
-Found it with	Which command identified the configuration error?
-Cause	What invalid text did we add to nginx.conf?
-Fix	Which command restored the backup?
-Verified with	Which command returned 200 OK?
+- Problem: nginx failed to restart
+- Test command: sudo nginx -t
+- Cause: invalid line "broken" added to /etc/nginx/nginx.conf
+- Fix: sudo cp /etc/nginx/nginx.conf.bak /etc/nginx/nginx.conf
+- Verified: curl -I http://localhost returned 200 OK
